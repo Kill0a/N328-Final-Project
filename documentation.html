@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3 Final Project Documentation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>D3 Final Project Documentation</h1>
+    <p>Documentation page for the Video Game Sales & Ratings Explorer.</p>
+    <nav>
+      <a href="index.html">Visualization</a>
+      <a href="documentation.html">Documentation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="doc-section">
+      <h2>Project Question</h2>
+      <p>
+        My main question was: <strong>Do higher-rated video games usually sell more copies, and does that change depending on genre or platform?</strong>
+        I chose this because I am interested in game design, and I wanted the project to connect to something I actually care about.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Dataset</h2>
+      <p>
+        The dataset includes 30 video games with 8 attributes: title, year, genre, platform, publisher,
+        critic score, user score, and global sales. The idea was inspired by public video game sales and rating datasets on Kaggle,
+        especially datasets that combine game sales with critic and user scores.
+      </p>
+      <p>
+        Source inspiration: Kaggle video game sales/rating datasets such as
+        “Video Game Sales with Ratings” and similar open datasets.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Design Process</h2>
+      <p>
+        At first, I considered making only one scatterplot, but that felt too limited because it only showed the score and sales relationship.
+        I then added a bar chart so viewers could also compare total sales across genres. Finally, I added filters for genre and platform
+        so the user could narrow down the dataset and explore more specific questions.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Rationale of Design Choices</h2>
+      <p>
+        I used a bar chart for genre sales because bars make it easy to compare categories. Genre is a categorical variable,
+        and total global sales is numerical, so a bar chart is a natural fit. I placed the bar chart next to the scatterplot
+        so the user can compare both genre-level patterns and individual game-level patterns at the same time.
+      </p>
+      <p>
+        I used a scatterplot for score versus global sales because it helps show whether there is a relationship between two numerical variables.
+        Each circle represents one game. Larger sales values appear higher on the chart, and the circle size also increases with sales,
+        which makes major outliers easier to notice.
+      </p>
+      <p>
+        I used filters because they make the visualization interactive. The genre and platform filters allow users to focus on smaller parts
+        of the dataset instead of looking at everything at once. I also added a dropdown for critic score versus user score because those two
+        rating types can tell different stories.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Findings</h2>
+      <p>
+        One finding is that high critic scores do not always guarantee the highest sales. Some games with strong scores sell very well,
+        but there are also games with lower scores that still have high sales because they are popular franchises or multiplayer games.
+      </p>
+      <p>
+        Another finding is that action-adventure and RPG games appear strongly represented in the dataset. These genres include several
+        high-selling titles, especially games that released across multiple platforms.
+      </p>
+      <p>
+        A third finding is that user scores can be very different from critic scores. Some major titles have solid critic scores but much lower
+        user scores, which suggests that audience reception can be more divided than professional reviews.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>How to Use the Visualization</h2>
+      <ol>
+        <li>Open the visualization page in Chrome.</li>
+        <li>Use the genre filter to focus on one type of game.</li>
+        <li>Use the platform filter to compare games by platform.</li>
+        <li>Switch between critic score and user score in the scatterplot.</li>
+        <li>Hover over bars or circles to see more details.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

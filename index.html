@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Game Sales & Ratings Visualization</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Video Game Sales & Ratings Explorer</h1>
+    <p>
+      This D3 visualization explores whether higher review scores are connected to stronger game sales,
+      and how genre/platform changes that relationship.
+    </p>
+    <nav>
+      <a href="index.html">Visualization</a>
+      <a href="documentation.html">Documentation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label for="genreFilter">Filter by Genre:</label>
+      <select id="genreFilter">
+        <option value="All">All Genres</option>
+      </select>
+
+      <label for="platformFilter">Filter by Platform:</label>
+      <select id="platformFilter">
+        <option value="All">All Platforms</option>
+      </select>
+
+      <label for="scoreType">Score Used:</label>
+      <select id="scoreType">
+        <option value="critic_score">Critic Score</option>
+        <option value="user_score">User Score</option>
+      </select>
+    </section>
+
+    <section class="summary">
+      <div class="card">
+        <h3>Total Games Shown</h3>
+        <p id="gameCount">0</p>
+      </div>
+      <div class="card">
+        <h3>Average Sales</h3>
+        <p id="avgSales">0M</p>
+      </div>
+      <div class="card">
+        <h3>Highest Selling Game</h3>
+        <p id="topGame">None</p>
+      </div>
+    </section>
+
+    <section class="chart-grid">
+      <div class="chart-card">
+        <h2>Sales by Genre</h2>
+        <p class="chart-note">Bar chart showing total global sales by genre.</p>
+        <svg id="barChart"></svg>
+      </div>
+
+      <div class="chart-card">
+        <h2>Scores vs Global Sales</h2>
+        <p class="chart-note">Scatterplot showing whether review scores relate to sales.</p>
+        <svg id="scatterPlot"></svg>
+      </div>
+    </section>
+
+    <section class="chart-card">
+      <h2>Top Games in Current Filter</h2>
+      <p class="chart-note">Table updates when filters change.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Genre</th>
+            <th>Platform</th>
+            <th>Critic</th>
+            <th>User</th>
+            <th>Sales</th>
+          </tr>
+        </thead>
+        <tbody id="gameTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="tooltip"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
